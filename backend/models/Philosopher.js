@@ -12,6 +12,14 @@ const PhilosopherSchema = new Schema({
     default: ''
   },
   tradition: { type: String, default: '' },
+  matchable: { type: Boolean, default: true },
+  // 1-based assessment question numbers with a defensible connection to this
+  // thinker's own work. Weights for all other questions are ignored.
+  supportedQuestions: {
+    type: [Number],
+    default: [],
+    validate: arr => arr.every(question => Number.isInteger(question) && question >= 1 && question <= 30)
+  },
   featuredWorks: [{
     title: { type: String, required: true },
     note: { type: String, default: '' }

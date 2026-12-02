@@ -6,7 +6,8 @@ const QuestionSchema = new Schema({
     required: true,
     trim: true
   },
-  order: { type: Number, index: true }
+  order: { type: Number, index: true },
+  domain: { type: String, enum: ['worldview', 'ethics', 'publicLife'] }
 });
 
 module.exports = model('Question', QuestionSchema);

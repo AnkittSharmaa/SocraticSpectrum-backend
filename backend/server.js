@@ -9,6 +9,9 @@ const Philosopher = require('./models/Philosopher');
 
 const app = express();
 const port = Number(process.env.PORT) || 5000;
+const scoreDebugEnabled = process.env.SCORE_DEBUG === 'true' && process.env.NODE_ENV !== 'production';
+const { rankProfiles } = require('./affinity');
+const { questions: assessmentStatements, domains: assessmentDomains } = require('./assessment');
 app.use(cors({ origin: process.env.FRONTEND_ORIGIN || true }));
 app.use(express.json({ limit: '20kb' }));
 
@@ -16,7 +19,7 @@ app.get('/health', (_req, res) => res.json({ status: 'ok', database: mongoose.co
 
 app.get('/questions', async (_req, res) => {
   try {
-    const questions = await Question.find().sort({ order: 1, _id: 1 }).lean();
+    const questions = await Question.find({ order: { $lte: assessmentStatements.length } }).sort({ order: 1, _id: 1 }).lean();
     res.json(questions);
   } catch (_error) {
     res.status(503).json({ message: 'Questions are temporarily unavailable.' });
@@ -25,7 +28,7 @@ app.get('/questions', async (_req, res) => {
 
 app.get('/philosophers', async (_req, res) => {
   try {
-    const philosophers = await Philosopher.find().select('name description tradition featuredWorks weights').sort({ name: 1 }).lean();
+    const philosophers = await Philosopher.find().select('name description tradition featuredWorks weights matchable supportedQuestions').sort({ name: 1 }).lean();
     res.json(philosophers);
   } catch (_error) {
     res.status(503).json({ message: 'Philosophers are temporarily unavailable.' });
@@ -33,39 +36,46 @@ app.get('/philosophers', async (_req, res) => {
 });
 
 app.post('/submit', async (req, res) => {
+  const attemptId = new Date().toISOString();
   try {
-    const { answers } = req.body || {};
-    if (!Array.isArray(answers) || answers.length < 1 || answers.some((answer) => !Number.isInteger(answer) || answer < 1 || answer > 5)) {
-      return res.status(400).json({ message: 'Please provide one or more answers, each from 1 to 5.' });
+    const { answers, statements } = req.body || {};
+    if (!Array.isArray(answers) || answers.length < 1 || answers.some((answer) => answer !== null && (!Number.isInteger(answer) || answer < 1 || answer > 5))) {
+      scoreDebugLog(attemptId, 'Rejected submission: answers must be integers from 1 to 5 or null.');
+      return res.status(400).json({ message: 'Provide answers from 1 to 5, or null for skipped questions.' });
     }
+    scoreDebugLog(attemptId, 'Submission received', { answerCount: answers.length, answers });
 
-    const [questions, philosophers] = await Promise.all([Question.countDocuments(), Philosopher.find().lean()]);
-    if (questions !== answers.length) return res.status(409).json({ message: 'The question set does not match this assessment.' });
-    const compatible = philosophers.filter((philosopher) => Array.isArray(philosopher.weights) && philosopher.weights.length > 0);
-    if (!compatible.length) return res.status(503).json({ message: 'No compatible philosopher profiles are available.' });
-
-    const scores = compatible.map((philosopher) => ({
-      name: philosopher.name,
-      percent: Math.round((cosineSimilarity(answers, philosopher.weights) + 1) * 50),
-    })).sort((a, b) => b.percent - a.percent);
+    const [questions, philosophers] = await Promise.all([
+      Question.find({ order: { $lte: assessmentStatements.length } }).sort({ order: 1, _id: 1 }).lean(),
+      Philosopher.find().lean(),
+    ]);
+    if (questions.length !== answers.length || questions.length !== assessmentStatements.length
+      || questions.some((question, index) => question.order !== index + 1 || question.text !== assessmentStatements[index])
+      || (statements !== undefined && (!Array.isArray(statements) || statements.length !== questions.length
+        || statements.some((statement, index) => statement !== questions[index].text)))) {
+      scoreDebugLog(attemptId, 'Rejected submission: submitted or stored questions do not match the active assessment.', { answerCount: answers.length, questionCount: questions.length });
+      return res.status(409).json({ message: 'The question set does not match this assessment.' });
+    }
+    const scoringQuestions = questions.map((question, index) => ({
+      text: question.text,
+      domain: assessmentDomains[index],
+    }));
+    const scores = rankProfiles(answers, philosophers, scoringQuestions);
+    scoreDebugLog(attemptId, 'Final ranking and scoring evidence', scores);
 
     await new Result({ answers, scores }).save();
+    scoreDebugLog(attemptId, 'Saved result record.');
     return res.json(scores);
   } catch (_error) {
+    if (scoreDebugEnabled) console.error(`[score-debug ${attemptId}] Submission calculation failed:`, _error);
     return res.status(503).json({ message: 'Could not process your answers. Please try again.' });
   }
 });
 
-function cosineSimilarity(answers, weights) {
-  // Older collections can contain more questions than a profile has weights.
-  // Compare the dimensions both sides actually define instead of producing NaN.
-  const dimensions = Math.min(answers.length, weights.length);
-  const a = answers.slice(0, dimensions).map((value) => value - 3);
-  const b = weights.slice(0, dimensions).map((value) => value - 3);
-  const dot = a.reduce((sum, value, index) => sum + value * b[index], 0);
-  const magnitudeA = Math.sqrt(a.reduce((sum, value) => sum + value * value, 0));
-  const magnitudeB = Math.sqrt(b.reduce((sum, value) => sum + value * value, 0));
-  return magnitudeA && magnitudeB ? dot / (magnitudeA * magnitudeB) : 0;
+function scoreDebugLog(attemptId, message, details) {
+  if (!scoreDebugEnabled) return;
+  if (details === undefined) console.log(`[score-debug ${attemptId}] ${message}`);
+  else console.log(`[score-debug ${attemptId}] ${message}\n${JSON.stringify(details, null, 2)}`);
 }
 
 async function start() {
