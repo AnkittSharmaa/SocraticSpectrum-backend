@@ -1,0 +1,454 @@
+{
+  "version": "phase1-v1",
+  "questions": {
+    "1": {
+      "significance": 1.1,
+      "statement": "People are free to shape who they become."
+    },
+    "2": {
+      "significance": 1.15,
+      "statement": "Morality should be guided by universal principles."
+    },
+    "3": {
+      "significance": 1.1,
+      "statement": "Craving and attachment are major sources of human suffering."
+    },
+    "5": {
+      "significance": 1.15,
+      "statement": "Reason should lead when choices are difficult."
+    },
+    "6": {
+      "statement": "Understanding what causes our emotions can make us less ruled by them."
+    },
+    "7": {
+      "significance": 1.1,
+      "statement": "Our destiny is predetermined."
+    },
+    "8": {
+      "statement": "Belief in a higher power is necessary for a meaningful life."
+    },
+    "9": {
+      "statement": "Art can reveal truths that reason cannot."
+    },
+    "10": {
+      "statement": "Honesty is the right choice even when it causes harm."
+    },
+    "11": {
+      "statement": "Personal happiness is a worthy purpose for a life."
+    },
+    "13": {
+      "statement": "Existence is more important than essence."
+    },
+    "15": {
+      "statement": "Art is shaped by the society and material conditions in which it is made."
+    },
+    "16": {
+      "significance": 1.15,
+      "statement": "People should be free to make their own choices as long as they do not harm others."
+    },
+    "18": {
+      "statement": "A person can flourish without wealth or material comfort."
+    },
+    "20": {
+      "statement": "Life should be driven more by passion than reason."
+    },
+    "21": {
+      "significance": 1.15,
+      "statement": "A society's institutions shape people's opportunities."
+    },
+    "22": {
+      "significance": 1.15,
+      "discrimination": 1.1,
+      "rationale": "Kant’s duty-based account and Mill’s appeal to utility give opposing, closely sourced readings. This is a roster contrast.",
+      "statement": "When deciding whether an action is right, its results matter more than the rule it follows."
+    },
+    "24": {
+      "statement": "Sometimes, a community’s needs should come before one person’s wishes."
+    },
+    "25": {
+      "significance": 1.1,
+      "statement": "Good character depends more on practiced habits than intentions alone."
+    },
+    "26": {
+      "significance": 1.1,
+      "statement": "We should focus on what is within our control and accept what is not."
+    },
+    "29": {
+      "statement": "History reveals patterns that help explain how societies rise and fall."
+    },
+    "30": {
+      "significance": 1.1,
+      "statement": "Freedom is most meaningful when people can act together in public life."
+    }
+  },
+  "sources": {
+    "epictetus": {
+      "title": "Enchiridion",
+      "edition": "Elizabeth Carter",
+      "url": "https://classics.mit.edu/Epictetus/epicench.html"
+    },
+    "marcus": {
+      "title": "Meditations, Book VIII",
+      "edition": "George Long",
+      "url": "https://classics.mit.edu/Antoninus/meditations.8.eight.html"
+    },
+    "aristotle1": {
+      "title": "Nicomachean Ethics, Book I",
+      "edition": "W. D. Ross",
+      "url": "https://classics.mit.edu/Aristotle/nicomachaen.1.i.html"
+    },
+    "aristotle2": {
+      "title": "Nicomachean Ethics, Book II",
+      "edition": "W. D. Ross",
+      "url": "https://classics.mit.edu/Aristotle/nicomachaen.2.ii.html"
+    },
+    "buddha1": {
+      "title": "Saṃyutta Nikāya 56.11",
+      "edition": "Bhikkhu Bodhi",
+      "url": "https://suttacentral.net/sn56.11/en/bodhi?lang=en"
+    },
+    "buddha2": {
+      "title": "Saṃyutta Nikāya 36.6",
+      "edition": "Abhayagiri Buddhist Monastery edition",
+      "url": "https://www.abhayagiri.org/media/discs/questions/pages/texts/SN36_6.html"
+    },
+    "mill": {
+      "title": "On Liberty",
+      "edition": "Early Modern Texts, Jonathan Bennett adaptation",
+      "url": "https://www.earlymoderntexts.com/assets/pdfs/mill1859.pdf"
+    },
+    "kant": {
+      "title": "Groundwork of the Metaphysics of Morals",
+      "edition": "Early Modern Texts, Jonathan Bennett adaptation",
+      "url": "https://www.earlymoderntexts.com/assets/pdfs/kant1785.pdf"
+    },
+    "kantLie": {
+      "title": "On a Supposed Right to Lie from Philanthropy",
+      "edition": "German text and editorial translation excerpts",
+      "url": "https://www.immanuel-kant.info/en/werke/ueber-ein-vermeintes-recht"
+    },
+    "sartre": {
+      "title": "Existentialism Is a Humanism",
+      "edition": "Marxists Internet Archive text, cites Walter Kaufman anthology",
+      "url": "https://www.marxists.org/reference/archive/sartre/works/exist/sartre.htm"
+    },
+    "spinoza1": {
+      "title": "Ethics, Part I",
+      "edition": "R. H. M. Elwes",
+      "url": "https://capone.mtsu.edu/rbombard/RB/Spinoza/ethica1.html"
+    },
+    "spinoza5": {
+      "title": "Ethics, Part V",
+      "edition": "R. H. M. Elwes",
+      "url": "https://capone.mtsu.edu/rbombard/RB/Spinoza/ethica5.html"
+    },
+    "marx": {
+      "title": "Preface to A Contribution to the Critique of Political Economy",
+      "edition": "Marxists Internet Archive English text",
+      "url": "https://www.marxists.org/archive/marx/works/1859/critique-pol-economy/preface.htm"
+    },
+    "plato4": {
+      "title": "Republic, Book IV",
+      "edition": "Benjamin Jowett",
+      "url": "https://classics.mit.edu/Plato/republic.5.iv.html"
+    },
+    "plato10": {
+      "title": "Republic, Book X",
+      "edition": "David Horan",
+      "url": "https://www.platonicfoundation.org/media/2023/01/platos-republic-book-10-english-translation-by-david-horan.pdf"
+    },
+    "rousseau": {
+      "title": "The Social Contract",
+      "edition": "G. D. H. Cole",
+      "url": "https://www.sparknotes.com/philosophy/socialcontract/full-text/book-i-chapter-vi/"
+    }
+  },
+  "profiles": {
+    "Epictetus": {
+      "5": {
+        "position": 5,
+        "status": "inferred",
+        "relevance": 0.75,
+        "source": "epictetus",
+        "locator": "§§1, 4–6",
+        "rationale": "Examining impressions before reacting gives judgment a leading role. The handbook frames this as Stoic practice."
+      },
+      "6": {
+        "position": 5,
+        "status": "inferred",
+        "relevance": 1,
+        "source": "epictetus",
+        "locator": "§5",
+        "rationale": "Our judgments explain distress and are the place to intervene. This is narrower than a general causal theory of emotions."
+      },
+      "18": {
+        "position": 5,
+        "status": "direct",
+        "relevance": 1,
+        "source": "epictetus",
+        "locator": "§§1, 12",
+        "rationale": "Happiness and freedom and the possession of wealth are treated as separable."
+      },
+      "25": {
+        "position": 5,
+        "status": "inferred",
+        "relevance": 0.75,
+        "source": "epictetus",
+        "locator": "§10",
+        "rationale": "Exercising virtues in response to events builds habitual responses. The passage does not explicitly weigh habits against intentions."
+      },
+      "26": {
+        "position": 5,
+        "status": "direct",
+        "relevance": 1,
+        "source": "epictetus",
+        "locator": "§§1, 8",
+        "rationale": "Distinguishes what depends on us and advises accepting events as they happen."
+      }
+    },
+    "Marcus Aurelius": {
+      "5": {
+        "position": 5,
+        "status": "inferred",
+        "relevance": 0.75,
+        "source": "marcus",
+        "locator": "VIII.7, VIII.41",
+        "rationale": "The rational nature examines impressions and guides action."
+      },
+      "6": {
+        "position": 5,
+        "status": "inferred",
+        "relevance": 1,
+        "source": "marcus",
+        "locator": "VIII.47",
+        "rationale": "Revising judgments about external events can remove distress. This is narrower than the quiz’s broader causal claim."
+      },
+      "26": {
+        "position": 5,
+        "status": "direct",
+        "relevance": 1,
+        "source": "marcus",
+        "locator": "VIII.7, VIII.47",
+        "rationale": "Attend to your own judgment and action while accepting what nature assigns."
+      }
+    },
+    "Aristotle": {
+      "5": {
+        "position": 4,
+        "status": "inferred",
+        "relevance": 0.75,
+        "source": "aristotle2",
+        "locator": "II.6",
+        "rationale": "The virtuous mean is determined by reason as a practically wise person would determine it."
+      },
+      "11": {
+        "position": 4,
+        "status": "inferred",
+        "relevance": 1,
+        "source": "aristotle1",
+        "locator": "I.7",
+        "rationale": "Eudaimonia is an end in itself. Here happiness means living and acting well."
+      },
+      "18": {
+        "position": null,
+        "status": "ambiguous",
+        "relevance": null,
+        "source": "aristotle1",
+        "locator": "I.8",
+        "rationale": "Some external goods are needed for flourishing, but the item bundles wealth with material comfort and leaves the threshold unclear."
+      },
+      "25": {
+        "position": 5,
+        "status": "inferred",
+        "relevance": 1,
+        "source": "aristotle2",
+        "locator": "II.1, II.4",
+        "rationale": "Virtue develops through repeated actions. Knowledge and deliberate choice also matter."
+      }
+    },
+    "Gautama Buddha": {
+      "3": {
+        "position": 5,
+        "status": "direct",
+        "relevance": 1,
+        "source": "buddha1",
+        "locator": "Second noble truth",
+        "rationale": "The early discourse ascribes the origin of suffering to craving."
+      },
+      "6": {
+        "position": 4,
+        "status": "inferred",
+        "relevance": 0.75,
+        "source": "buddha2",
+        "locator": "Comparison of the two darts",
+        "rationale": "The instructed disciple avoids adding mental suffering to physical pain. This gives partial support to the quiz’s causal framing."
+      }
+    },
+    "John Stuart Mill": {
+      "16": {
+        "position": 5,
+        "status": "direct",
+        "relevance": 1,
+        "source": "mill",
+        "locator": "Chapter I, harm principle and scope",
+        "rationale": "Individual liberty is protected where conduct does not harm others. Mill qualifies the principle’s scope."
+      },
+      "22": {
+        "position": 5,
+        "status": "direct",
+        "relevance": 1,
+        "source": "mill",
+        "locator": "Chapter I, ultimate appeal to utility",
+        "rationale": "Utility is the ultimate appeal in ethical questions. Rules can still guide decisions."
+      }
+    },
+    "Immanuel Kant": {
+      "2": {
+        "position": 5,
+        "status": "direct",
+        "relevance": 1,
+        "source": "kant",
+        "locator": "Section II, Ak. 4:421",
+        "rationale": "The formula of universal law makes universalizability a test of maxims."
+      },
+      "10": {
+        "position": 4,
+        "status": "inferred",
+        "relevance": 0.75,
+        "source": "kantLie",
+        "locator": "Ak. 8:426–427",
+        "rationale": "Kant defends truthfulness in a declaration one cannot avoid. The quiz wording covers more kinds of conduct than the case discussed."
+      },
+      "22": {
+        "position": 1,
+        "status": "direct",
+        "relevance": 1,
+        "source": "kant",
+        "locator": "Section I, Ak. 4:399–400",
+        "rationale": "The moral worth of acting from duty comes from its maxim independently of the intended effect."
+      }
+    },
+    "Jean-Paul Sartre": {
+      "1": {
+        "position": 5,
+        "status": "direct",
+        "relevance": 1,
+        "source": "sartre",
+        "locator": "Paperknife and self-making discussion",
+        "rationale": "A person makes themselves through choices and action."
+      },
+      "7": {
+        "position": 1,
+        "status": "direct",
+        "relevance": 0.75,
+        "source": "sartre",
+        "locator": "Abandonment and freedom discussion",
+        "rationale": "Sartre rejects determinism in his account of human action."
+      },
+      "8": {
+        "position": 2,
+        "status": "inferred",
+        "relevance": 0.75,
+        "source": "sartre",
+        "locator": "Concluding discussion of existentialism and atheism",
+        "rationale": "The account locates human purpose in projects beyond oneself and does not make belief in God a prerequisite."
+      },
+      "13": {
+        "position": 4,
+        "status": "inferred",
+        "relevance": 0.75,
+        "source": "sartre",
+        "locator": "Paperknife and existence before essence",
+        "rationale": "Existence precedes essence for human beings. Precedence only partially supports the item’s claim about importance."
+      }
+    },
+    "Baruch Spinoza": {
+      "6": {
+        "position": 5,
+        "status": "direct",
+        "relevance": 1,
+        "source": "spinoza5",
+        "locator": "Propositions 3–4",
+        "rationale": "A clear and distinct understanding reduces our passivity toward emotion."
+      },
+      "7": {
+        "position": 4,
+        "status": "inferred",
+        "relevance": 0.75,
+        "source": "spinoza1",
+        "locator": "Proposition 29",
+        "rationale": "Events follow necessarily from nature. The item might also be read as a claim about fate or purpose."
+      },
+      "20": {
+        "position": 2,
+        "status": "inferred",
+        "relevance": 0.75,
+        "source": "spinoza5",
+        "locator": "Preface and Proposition 4 scholium",
+        "rationale": "Understanding emotions and their causes is part of achieving greater freedom from their control."
+      }
+    },
+    "Karl Marx": {
+      "15": {
+        "position": 4,
+        "status": "inferred",
+        "relevance": 0.75,
+        "source": "marx",
+        "locator": "1859 Preface, account of base and superstructure",
+        "rationale": "The passage treats artistic forms within the wider relation between material conditions and consciousness."
+      },
+      "21": {
+        "position": 4,
+        "status": "inferred",
+        "relevance": 0.75,
+        "source": "marx",
+        "locator": "1859 Preface, relations of production",
+        "rationale": "The organization of production conditions social life. Opportunities are a modern application of this broader claim."
+      },
+      "29": {
+        "position": 4,
+        "status": "inferred",
+        "relevance": 1,
+        "source": "marx",
+        "locator": "1859 Preface, historical transformation",
+        "rationale": "Marx proposes a structural account of social transformation. This supports looking for patterns, while the quiz’s rise-and-fall framing is broader."
+      }
+    },
+    "Plato": {
+      "5": {
+        "position": 5,
+        "status": "direct",
+        "relevance": 1,
+        "source": "plato4",
+        "locator": "441e–442c",
+        "rationale": "Socrates argues that reason should govern the parts of the soul."
+      },
+      "9": {
+        "position": 2,
+        "status": "inferred",
+        "relevance": 0.75,
+        "source": "plato10",
+        "locator": "595a–598d",
+        "rationale": "The critique places mimetic art at a remove from truth. This applies to imitation and does not settle the status of all art."
+      }
+    },
+    "Jean-Jacques Rousseau": {
+      "24": {
+        "position": 4,
+        "status": "inferred",
+        "relevance": 1,
+        "source": "rousseau",
+        "locator": "Book I, Chapter VI",
+        "rationale": "The social compact puts individual powers under the general will to secure common protection."
+      },
+      "30": {
+        "position": 4,
+        "status": "inferred",
+        "relevance": 0.75,
+        "source": "rousseau",
+        "locator": "Book I, Chapter VI",
+        "rationale": "The association aims to preserve freedom through union with others. The specific language of public action goes beyond the passage."
+      }
+    }
+  }
+}

@@ -13,8 +13,8 @@ const PhilosopherSchema = new Schema({
   },
   tradition: { type: String, default: '' },
   matchable: { type: Boolean, default: true },
-  // 1-based assessment question numbers with a defensible connection to this
-  // thinker's own work. Weights for all other questions are ignored.
+  // Legacy illustrative profile fields retained for existing API consumers.
+  // Phase 1 scores use the versioned calibration catalog.
   supportedQuestions: {
     type: [Number],
     default: [],

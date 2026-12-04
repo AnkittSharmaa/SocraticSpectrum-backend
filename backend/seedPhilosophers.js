@@ -31,7 +31,7 @@ const focusedQuestionTargets = {
   22: { 'Immanuel Kant': 1, 'John Stuart Mill': 5 },
   24: { 'Karl Marx': 5, Confucius: 5, 'Georg Wilhelm Friedrich Hegel': 5, 'Ibn Khaldun': 5, 'Guru Nanak': 4, 'Marcus Aurelius': 5, Epictetus: 5, 'John Stuart Mill': 5, Aristotle: 4, 'Jean-Jacques Rousseau': 5, 'Ayn Rand': 1 },
 };
-// Explicitly curated links only; every other item is unknown and cannot affect a score.
+// Legacy illustrative allowlist retained for compatibility with older clients.
 const supportedProfileQuestions = {
   'Albert Camus': [1, 4, 8, 12], 'Friedrich Nietzsche': [1, 2, 4, 12, 13], 'Søren Kierkegaard': [1, 4, 8],
   'Jean-Paul Sartre': [1, 4, 7, 8, 12, 13], 'Immanuel Kant': [2, 5, 10, 12, 22], Plato: [2, 5, 9, 17],
@@ -160,7 +160,7 @@ async function seed() {
     const matchable = profile.matchable !== false && supportedQuestions.length >= 2;
     return {
       ...profile,
-      // Only explicitly reviewed question links count as supported positions.
+      // Kept with the legacy weights for existing clients.
       matchable,
       supportedQuestions,
       tradition: traditions[profile.name],
